@@ -1,0 +1,211 @@
+[ 
+{ 
+"_id":1, 
+"name":"Anil", 
+"dept":"AIML", 
+   "marks":80 
+    }, 
+    { 
+        "_id":2, 
+        "name":"Sagar", 
+        "dept":"CSE", 
+        "marks":90 
+    } 
+]
+
+
+db.sales.insertMany([  
+{ Name: "Somu", Payment: { Total: 600 }, Transaction: { Price: 400 } },  
+{ Name: "Alice", Payment: { Total: 800 }, Transaction: { Price: 350 } },  
+{ Name: "Bob", Payment: { Total: 200 }, Transaction: { Price: 200 } }  
+]);  
+db.sales.find({ Name: "Somu" });   
+db.sales.find({ "Payment.Total": 600 });    
+db.sales.find({ "Transaction.Price": { $gte: 300, $lte: 500 } }); 
+db.sales.aggregate([ { $group: { _id: null, TotalAmount: { $sum: "$Payment.Total" } } } ]);
+
+
+const http = require('http'); 
+http.createServer((req, res) => { 
+const cookies = req.headers.cookie;
+res.writeHead(200, {'Content-Type': 'text/plain'}); 
+res.end(`Cookies from request: ${cookies || 'No cookies found'}`); 
+}).listen(3000, () => console.log('Server running on port 3000'));
+
+
+let car = { make: "Toyota", model: "Corolla", year: 2022 }; 
+console.log("Original Properties:", Object.keys(car)); 
+delete car.model; 
+console.log("After Deletion:", car); 
+console.log("Length of object:", Object.keys(car).length);
+
+
+const  { MongoClient }  = require('mongodb'); 
+const url = "mongodb://localhost:27017"; 
+const client = new MongoClient(url); 
+async function run() { 
+try { 
+await client.connect(); 
+const db = client.db('college'); 
+const students = db.collection('st');
+// Part A: Store Student 
+const studentData = { usn: "1BM20CS001", name: "Rahul Kumar", sem: 4, 
+year_of_admission: 2020 }; 
+const studentData1 = { usn: "1BM20CS002", name: "Rahim", sem: 4, 
+year_of_admission: 2020 }; 
+const studentData2 = { usn: "1BM20CS003", name: "Rakesh", sem: 4, 
+year_of_admission: 2020 };
+await students.insertOne(studentData); 
+await students.insertOne(studentData1); 
+await students.insertOne(studentData2); 
+console.log("Student added."); 
+// Part B: Search Partial Name (e.g., "Rah") 
+const partialName = "Rah"; 
+const results = await students.find({ name: { $regex: partialName, $options: "i" 
+} }).toArray(); 
+console.log("Search Results:", results); 
+} finally { 
+await client.close(); 
+} 
+} 
+run().catch(console.dir); 
+
+
+
+const fs = require('fs'); 
+const filename = 'data.txt'; 
+// Create / Update
+fs.writeFileSync(filename, 'Hello, this is the initial text.\n'); 
+console.log("File Created."); 
+// Read 
+let content = fs.readFileSync(filename, 'utf8'); 
+console.log("Read Data:", content); 
+// Update (Append) 
+fs.appendFileSync(filename, 'This is appended text.'); 
+console.log("File Updated."); 
+// Read Updated data 
+let updata = fs.readFileSync(filename, 'utf8'); 
+console.log("Updated Data:", updata); 
+// Delete 
+fs.unlinkSync(filename); 
+console.log("File Deleted."); 
+
+
+<form id="myForm"> 
+Name: <input type="text" id="name"><br> 
+Email: <input type="text" id="email"><br> 
+<button type="button" onclick="sendData()">Submit</button> 
+</form> 
+<script> 
+function sendData() { 
+const data = { 
+name: document.getElementById('name').value, 
+email: document.getElementById('email').value 
+}; 
+fetch('/submit', { 
+method: 'POST', 
+headers: { 'Content-Type': 'application/json' }, 
+body: JSON.stringify(data) 
+}).then(res => res.text()).then(alert); 
+} 
+</script> 
+const express = require('express'); 
+const app = express(); 
+app.use(express.json()); 
+app.use(express.static(__dirname)); 
+app.post('/submit', (req, res) => { 
+console.log("Received Data:", req.body);
+res.send("Data received successfully via Ajax!"); 
+}); 
+app.listen(3000, () => console.log('Server running on 3000'));
+
+
+
+const express = require('express'); 
+const app = express(); 
+app.use(express.urlencoded({ extended: true })); 
+app.get('/', (req, res) => { 
+res.send(` 
+<form action="/login" method="POST"> 
+Email: <input type="email" name="email_id" required><br> 
+Password: <input type="password" name="password" required><br> 
+<button type="submit">Login</button> 
+</form> 
+`); 
+}); 
+app.post('/login', (req, res) => {const { email_id, password } = req.body; 
+if (email_id === "admin@test.com" && password === "1234") { 
+res.send("Authentication Successful"); 
+} else { 
+res.send("Invalid Credentials"); 
+} 
+}); 
+app.listen(5000, () => console.log("Server running on port 5000")); 
+
+
+
+
+const express = require('express'); 
+const app = express(); 
+// User Route 
+app.get('/user', (req, res) => { 
+    res.json({ role: "User", name: "John Doe", status: "Active" }); 
+}); 
+// Admin Route 
+app.get('/admin', (req, res) => { 
+res.json({ role: "Admin", name: "Super User", privileges: ["read", "write", "delete"] }); 
+}); 
+app.listen(3000, () => console.log('Routing server listening on port 3000'));
+
+
+
+
+import React, { useState } from 'react'; 
+function App() { 
+const [query, setQuery] = useState(''); 
+const items = ["Apple", "Banana", "Orange", "Mango", "Grapes"]; 
+const filteredItems = items.filter(item => 
+item.toLowerCase().includes(query.toLowerCase()) 
+); 
+return ( 
+<div> 
+<h2>Search Filter</h2> 
+<input 
+type="text" 
+placeholder="Search fruits..." 
+value={query} 
+onChange={(e) => setQuery(e.target.value)} 
+/> 
+<ul> 
+{filteredItems.map((item, index) => <li key={index}>{item}</li>)} 
+</ul> 
+</div> 
+); 
+} 
+export default App; 
+
+
+
+import React, { useState, useEffect } from 'react';
+function App() {
+    const [users, setUsers] = useState([]);
+    useEffect(() => {
+        fetch('https://jsonplaceholder.typicode.com/users')
+            .then(response => response.json())
+            .then(data => setUsers(data))
+            .catch(error => console.error("Error fetching data:", error));
+    }, []);
+    return (
+        <div>
+            <h2>User list from API</h2>
+            <ul>
+                {users.map(user => (
+                    <li key={user.id}>
+                        {user.name} - {user.email}
+                    </li>
+                ))}
+            </ul>
+        </div>
+    );
+}
+export default App;
