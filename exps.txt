@@ -1,3 +1,4 @@
+1
 [ 
 { 
 "_id":1, 
@@ -12,8 +13,15 @@
         "marks":90 
     } 
 ]
+./mongoimport - - db usermanaged - - collection transaction - - file 
+“<path to transaction.json file>” - - jsonArray 
+test>use usermanaged 
+usermanaged>db.transaction.find().pretty() 
+ ./mongoimport --db usermanaged --collection transaction --file "< path to 
+transactions_upsert. json file >" --jsonArray --mode upsert 
 
 
+2
 db.sales.insertMany([  
 { Name: "Somu", Payment: { Total: 600 }, Transaction: { Price: 400 } },  
 { Name: "Alice", Payment: { Total: 800 }, Transaction: { Price: 350 } },  
@@ -24,7 +32,8 @@ db.sales.find({ "Payment.Total": 600 });
 db.sales.find({ "Transaction.Price": { $gte: 300, $lte: 500 } }); 
 db.sales.aggregate([ { $group: { _id: null, TotalAmount: { $sum: "$Payment.Total" } } } ]);
 
-
+3
+server.js 
 const http = require('http'); 
 http.createServer((req, res) => { 
 const cookies = req.headers.cookie;
@@ -32,7 +41,7 @@ res.writeHead(200, {'Content-Type': 'text/plain'});
 res.end(`Cookies from request: ${cookies || 'No cookies found'}`); 
 }).listen(3000, () => console.log('Server running on port 3000'));
 
-
+carObject.js
 let car = { make: "Toyota", model: "Corolla", year: 2022 }; 
 console.log("Original Properties:", Object.keys(car)); 
 delete car.model; 
@@ -40,6 +49,8 @@ console.log("After Deletion:", car);
 console.log("Length of object:", Object.keys(car).length);
 
 
+4
+Student.js 
 const  { MongoClient }  = require('mongodb'); 
 const url = "mongodb://localhost:27017"; 
 const client = new MongoClient(url); 
@@ -48,6 +59,7 @@ try {
 await client.connect(); 
 const db = client.db('college'); 
 const students = db.collection('st');
+
 // Part A: Store Student 
 const studentData = { usn: "1BM20CS001", name: "Rahul Kumar", sem: 4, 
 year_of_admission: 2020 }; 
@@ -59,6 +71,7 @@ await students.insertOne(studentData);
 await students.insertOne(studentData1); 
 await students.insertOne(studentData2); 
 console.log("Student added."); 
+
 // Part B: Search Partial Name (e.g., "Rah") 
 const partialName = "Rah"; 
 const results = await students.find({ name: { $regex: partialName, $options: "i" 
@@ -72,6 +85,8 @@ run().catch(console.dir);
 
 
 
+5
+crud.js
 const fs = require('fs'); 
 const filename = 'data.txt'; 
 // Create / Update
@@ -91,6 +106,10 @@ fs.unlinkSync(filename);
 console.log("File Deleted."); 
 
 
+
+
+6
+Index.html 
 <form id="myForm"> 
 Name: <input type="text" id="name"><br> 
 Email: <input type="text" id="email"><br> 
@@ -109,6 +128,8 @@ body: JSON.stringify(data)
 }).then(res => res.text()).then(alert); 
 } 
 </script> 
+
+Server6.js 
 const express = require('express'); 
 const app = express(); 
 app.use(express.json()); 
@@ -118,9 +139,15 @@ console.log("Received Data:", req.body);
 res.send("Data received successfully via Ajax!"); 
 }); 
 app.listen(3000, () => console.log('Server running on 3000'));
+1. In the Terminal type, node –version 
+2. npm install express 
+3. npm init -y 
+4. node server6.js 
 
 
 
+7
+Auth7.js 
 const express = require('express'); 
 const app = express(); 
 app.use(express.urlencoded({ extended: true })); 
@@ -144,7 +171,8 @@ app.listen(5000, () => console.log("Server running on port 5000"));
 
 
 
-
+8
+route.js 
 const express = require('express'); 
 const app = express(); 
 // User Route 
@@ -160,6 +188,8 @@ app.listen(3000, () => console.log('Routing server listening on port 3000'));
 
 
 
+9
+search-app.js 
 import React, { useState } from 'react'; 
 function App() { 
 const [query, setQuery] = useState(''); 
@@ -183,9 +213,14 @@ onChange={(e) => setQuery(e.target.value)}
 ); 
 } 
 export default App; 
+ npx create-react-app search-app
+  npx create-react-app search-app
 
 
 
+
+10
+rest-app.js 
 import React, { useState, useEffect } from 'react';
 function App() {
     const [users, setUsers] = useState([]);
@@ -209,3 +244,5 @@ function App() {
     );
 }
 export default App;
+npx create-react-app rest-app
+cd rest-app
